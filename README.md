@@ -1,40 +1,57 @@
-# CIE Past Papers Crawler
+# CIE 真题下载器
 
-Download IGCSE and A-Level past papers and mark schemes from [Frank的CIE工坊](https://cie.fraft.cn/).
+这个工具可以帮你从 Frank 的 CIE 工坊（cie.fraft.cn）下载 IGCSE 和 A-Level 的历年真题和答案。
 
-## Usage
+## 怎么用
 
-```bash
+先装依赖：
+
+```
 pip install -r requirements.txt
-python cie_crawler.py [options]
 ```
 
-### Options
+然后运行：
 
-| Argument | Description | Default |
-|----------|-------------|---------|
-| `--output, -o` | Output directory | `./cie_papers` |
-| `--year-start` | Start year | `2001` |
-| `--year-end` | End year | current year |
-| `--seasons` | Seasons (`Mar`, `Jun`, `Nov`) | all |
-| `--subjects` | Subject codes (e.g., `0580 9709`) | all subjects |
-| `--delay` | Base delay between requests (seconds) | `1.5` |
-| `--subject-delay` | Extra delay between subjects (seconds) | `3.0` |
-
-### Examples
-
-```bash
-# Download all subjects, all years
+```
 python cie_crawler.py
-
-# Download specific subject (0580 - Mathematics) for recent years
-python cie_crawler.py --subjects 0580 --year-start 2020
-
-# Download multiple subjects
-python cie_crawler.py --subjects 0580 9709 9618 --year-start 2022 --seasons Jun Nov
 ```
 
-## Notes
+默认会从 2001 年到现在所有科目所有考季的试卷都下一遍。如果你只想下某科某几年的，可以加参数：
 
-- Rate limiting is built in — the crawler respects server limits with exponential backoff.
-- Already downloaded files are skipped automatically.
+```
+python cie_crawler.py --subjects 0580 --year-start 2020
+```
+
+这样只下数学（0580）2020 年以后的试卷。
+
+```
+python cie_crawler.py --subjects 0580 9709 --year-start 2022 --seasons Jun Nov
+```
+
+这样下数学和高数 2022 年以后的夏季和冬季试卷。
+
+所有可用的参数：
+
+| 参数 | 作用 | 默认值 |
+|------|------|--------|
+| `--subjects` | 科目代码，多个用空格隔开 | 全部科目 |
+| `--year-start` | 从哪年开始 | 2001 |
+| `--year-end` | 到哪年结束 | 今年 |
+| `--seasons` | 考季（Mar Jun Nov） | 三个都下 |
+| `--output` | 保存到哪个目录 | ./cie_papers |
+| `--delay` | 每次请求间隔秒数 | 1.5 |
+| `--subject-delay` | 换科目时的额外间隔 | 3.0 |
+
+## 注意事项
+
+网站有访问频率限制，脚本已经做了限流处理，如果遇到 429 错误会自动等待重试。已经下载过的文件不会重复下载。
+
+## 作为 Claude Code Skill 安装
+
+如果你想在 Claude Code 里直接用，可以这样装：
+
+```
+npx skills add LuoTerrY/CIE-past-paper-crawler --subdir skill
+```
+
+装好之后在 Claude Code 里说"帮我下 9618 2024 年的试卷"就会自动跑了。
