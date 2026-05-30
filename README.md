@@ -2,15 +2,17 @@
 
 这个工具可以帮你从 Frank 的 CIE 工坊（cie.fraft.cn）下载 IGCSE 和 A-Level 的历年真题和答案。
 
-## 怎么用
+推荐下载skill到agent，方便管理下载文件，同时不需要敲复杂指令。
 
-先装依赖：
+## 用法
+
+装依赖：
 
 ```
 pip install -r requirements.txt
 ```
 
-然后运行：
+运行：
 
 ```
 python cie_crawler.py
@@ -28,7 +30,7 @@ python cie_crawler.py --subjects 0580 --year-start 2020
 python cie_crawler.py --subjects 0580 9709 --year-start 2022 --seasons Jun Nov
 ```
 
-这样下数学和高数 2022 年以后的夏季和冬季试卷。
+这样下ig数学和al数学 2022 年以后的夏季和冬季试卷。
 
 所有可用的参数：
 
@@ -55,3 +57,4 @@ npx skills add LuoTerrY/CIE-past-paper-crawler --subdir skill
 ```
 
 装好之后在 Claude Code 里说"帮我下 9618 2024 年的试卷"就会自动跑了。
+
