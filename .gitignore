@@ -1,0 +1,13 @@
+# Downloaded papers
+*.pdf
+*.zip
+
+# Subject directories (downloaded paper folders like 0580/)
+[0-9][0-9][0-9][0-9]/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.env
+.venv/
